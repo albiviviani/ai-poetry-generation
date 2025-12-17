@@ -1,0 +1,5 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# Optional: keep tools simple and rely on setup.cfg for metadata & entry points.

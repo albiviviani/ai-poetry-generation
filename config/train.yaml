@@ -1,0 +1,36 @@
+model_name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+output_dir: "checkpoints/latest"
+seed: 42
+max_seq_len: 256
+add_special_tokens: ["<emotion=joy>", "<emotion=sadness>", "<emotion=anger>", "<emotion=fear>", "<emotion=disgust>", "<emotion=surprise>", "<emotion=trust>", "<emotion=anticipation>"]
+
+lora:
+  r: 32  # Increased rank for more capacity (better learning)
+  alpha: 64  # Keep alpha = 2 * r
+  dropout: 0.1  # Slightly higher dropout for regularization
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+train:
+  epochs: 5  # Increased from 1 - more epochs = better learning
+  lr: 1.5e-4  # Slightly lower LR for more stable training
+  weight_decay: 0.01
+  warmup_ratio: 0.1  # Longer warmup for better convergence
+  batch_size: 4  # Increased batch size (you have more data now)
+  grad_accum: 2  # Reduced since batch_size increased
+  fp16: true
+  logging_steps: 5  # More frequent logging
+  eval_steps: 50
+
+data:
+  local_csv: "data/poems_sample.csv"
+  text_field: "text"
+  emotion_field: "emotion"
+  emotions: ["joy", "sadness", "anger", "fear", "disgust", "surprise", "trust", "anticipation"]  # Use all available emotions
+  val_split: 0.15  # Slightly larger validation set
+
+generation:
+  max_new_tokens: 120
+  temperature: 0.8
+  top_p: 0.9
+  top_k: 50
+
